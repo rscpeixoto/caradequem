@@ -1,0 +1,16 @@
+import fs from 'fs';for(const f of['caras','jogo'])(0,eval)(fs.readFileSync(new URL('../site/js/'+f+'.js',import.meta.url),'utf8'));
+let ok=0,mal=0;const t=(c,m)=>{c?ok++:(mal++,console.log('FALHOU',m))};const{Jogo:J,Caras:C}=globalThis;
+const nova=(modo,lados,x={})=>({i:'n',l:1,d:'org1',g:1,modo,turma:'gente',sem:123,q:12,fam:[],lados,esc:-1,vidas:3,pl:Object.fromEntries(lados.flat().map(i=>[i,{n:i,c:'g0',p:0}])),...x});
+function joga(n,passo,max=900){const ev=[];let l=1,S=J.calcula(n,ev);while(!S.fim&&ev.length<max){const e=passo(S,n);if(!e)break;ev.push({l:++l,g:1,q:S.q,...e});S=J.calcula(n,ev)}return[S,ev]}
+const bot=r=>(S,n)=>{if(S.fase=='escolha'){const l=S.lados.find(l=>l.tem&&l.seg<0&&!l.fora);return{t:'seg',d:l.m[0],k:J.esconde(r()*n.q|0,l.m[0],1)}}if(S.fase=='resp'){const m=S.perg.a<0?S.lados.flatMap(l=>l.m).filter(x=>x!=S.perg.d):S.lados[S.perg.a].m;return{t:'resp',d:m[r()*m.length|0],r:r()*3|0}}const a=S.alvos[r()*S.alvos.length|0];return r()<.5?{t:'perg',d:S.asker,x:'oi',a}:r()<.04?{t:'sai',d:S.asker}:{t:'palp',d:S.asker,k:r()*n.q|0,a}};
+const casos=[['testa',[['aaaa'],['bbbb']]],['testa',[['aaaa'],['bbbb'],['cccc'],['dddd']]],['duelo',[['aaaa'],['bbbb']]],['um',[['aaaa'],['bbbb'],['cccc'],['dddd']],{esc:2}],['times',[['aaaa','bbbb','cccc'],['dddd','eeee']]],['livre',[['aaaa'],['bbbb'],['cccc'],['dddd'],['eeee']]]];
+for(const[m,l,x]of casos){const v={};for(let s=0;s<400;s++){const r=C.sorte(s),n=nova(m,l,{sem:s*991,...x});t(J.valeNova(n),'nova '+m);const[S,ev]=joga(n,bot(r));t(S.fim,m+' termina '+s);t(ev.every(J.valeEv),'ev');v[S.venc]=(v[S.venc]||0)+1;
+  /* a ordem de chegada não muda o resultado */const e2=[...ev].sort(()=>r()-.5);t(JSON.stringify(J.calcula(n,e2))==JSON.stringify(S),'ordem '+m);
+  /* repetidos e atrasados são ignorados */const a=J.calcula(n,[...ev,{...ev[3],l:9999}]);t(a.venc==S.venc,'repetido')}console.log(m,v)}
+for(let q=0;q<24;q++)for(const i of['aaaa','xyz9'])t(J.mostraK(J.esconde(q,i,7),i,7)==q,'segredo');
+for(let n=3;n<=16;n++){const parts=Array.from({length:n},(_,i)=>'p'+i),res=[];let c,k=0;while((c=J.copa({parts,res})).prox){res.push([c.prox.a,c.prox.b][k++%2]);if(k>40)break}t(res.length==n-1,`copa ${n}: ${res.length} duelos`);t(parts.includes(c.camp),'campeão')}
+for(const k in C.TURMAS)for(const q of[12,16,24])for(let s=0;s<40;s++){const b=C.tabuleiro(k,s,q,[{c:'g1234',n:'Zé'}]);t(b.length==q,'tamanho');t(new Set(b.map(x=>x.c)).size==q,`repetido ${k} ${s}`);t(new Set(b.map(x=>x.n)).size==q,`nome repetido ${k} ${s}`);if(!s)b.forEach(x=>t(!/undefined|NaN/.test(C.desenho(x.c)),'desenho '+x.c))}
+for(const x of[null,{},{t:'perg'},{l:1,d:'<b>',g:1,q:1,t:'perg'},{l:1,d:'aaaa',g:1,q:1,t:'x'}])t(!J.valeEv(x),'lixo');
+{const n=nova('testa',[['aaaa'],['bbbb'],['cccc']]),z=J.calcula(n,[]);t(new Set(z.lados.map(l=>l.seg)).size==3&&z.fase=='vez','testa: cartas diferentes');let ev=[],l=1,S=z;while(!S.fim){ev.push({l:++l,d:S.asker,g:1,q:S.q,t:'palp',k:S.lados[S.vez].seg,a:S.vez});S=J.calcula(n,ev)}t(Object.values(S.pontos).sort().join()=='2,3','testa: pontos '+JSON.stringify(S.pontos));t(S.venc==S.desc[0],'testa: vence o primeiro')}
+t(!J.valeNova(nova('duelo',[['aaaa'],['bbbb']],{tempo:-1}))&&!J.valeNova(nova('duelo',[['aaaa'],['bbbb']],{rod:{n:1}})),'nova inválida');
+console.log(ok,'ok',mal,'falhas');process.exit(mal?1:0)
