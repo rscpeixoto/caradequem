@@ -3,7 +3,7 @@
    nova: {i,l,d,g,modo,turma,sem,q,fam,lados:[[jogador]],esc:lado que se esconde ou -1,vidas,pl:{jogador:{n,c,p}},copa}
    acontecimento: {l:ordem, d:jogador, g:partida, q:jogada, t:tipo, ...} */
 (function(G){
-const MODOS={duelo:['Duelo','Um contra um. Cada um esconde um personagem.',2,2],testa:['Na testa','Cada um tem uma carta colada na testa. Todos veem, menos você. Descubra quem você é!',2,10],um:['Todos contra um','Um esconde, a turma toda tenta descobrir.',3,12],times:['Equipes','Dois times, um personagem para cada time.',3,12],livre:['Cada um por si','Todos escondem. Quem for descoberto sai. O último que sobrar vence.',3,8],copa:['Campeonato','Duelos em mata-mata. Quem não está jogando vira plateia.',3,16]};
+const MODOS={duelo:['Duelo','Um contra um. Cada um esconde um personagem.',2,2],testa:['Quem sou eu?','O jogo sorteia uma carta para cada um. Você vê a carta de todos, menos a sua. Na sua vez, pergunte “eu tenho óculos?”, abaixe quem não combina e descubra quem você é.',2,12],/* um, times e livre saíram da escolha; continuam aqui para as partidas já começadas */um:['Todos contra um','Um esconde, a turma toda tenta descobrir.',3,12],times:['Equipes','Dois times, um personagem para cada time.',3,12],livre:['Cada um por si','Todos escondem. Quem for descoberto sai. O último que sobrar vence.',3,8],copa:['Campeonato','Duelos em mata-mata. Quem não está jogando vira plateia.',3,16]};
 /* pergunta gravada: o texto leva o número do áudio, para cada pergunta tocar o seu próprio som */
 const AUD='🎤 Pergunta em áudio',AUDRE=/^🎤 Pergunta em áudio #(\w{4,20})$/;
 const TIPOS=['seg','perg','resp','palp','pula','sai','sort','mico'];const MICO0=8589934592;/* partidas a partir da 2.5: quem erra paga o mico antes de a partida seguir */
