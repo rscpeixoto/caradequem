@@ -1,5 +1,5 @@
 /* Dados salvos, sons, voz, avisos e desenhos de apoio. Os dados ficam só neste aparelho. */
-const VERSAO='2.0.3',CHAVE='caradequem.dados',DADOS_V=1;
+const VERSAO='2.1',CHAVE='caradequem.dados',DADOS_V=1;
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sorteia=a=>a[Math.random()*a.length|0],novoId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7),espera=ms=>new Promise(r=>setTimeout(r,ms)),lim=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -20,14 +20,14 @@ const som=n=>{if(DB.cfg.som)SONS[n]?.()};
 let solto=false;const solta=()=>{solto=true;if(audio()?.state!='running')AC?.resume?.().catch?.(()=>{});setTimeout(musica,60)};for(const e of['pointerup','keydown','touchend'])addEventListener(e,solta,{capture:true,passive:true});
 /* música: um passeio de detetive, gerado na hora, sem arquivo */
 let mT=null,mP=0,mQ=0,gM=null;const BAIXO=[0,3,5,6,7,6,5,3,0,3,5,6,7,10,7,3,5,8,10,11,12,11,10,8,0,3,5,6,7,6,5,-2],SOLO=[[2,15],[3,17],[5,18],[7,17],[11,15],[14,12],[18,19],[20,18],[21,17],[23,15],[27,12],[29,15],[30,14],[31,12]];
-const querM=()=>solto&&DB.cfg.som&&DB.cfg.musica&&!document.hidden;
+const querM=()=>solto&&!(typeof VZ!='undefined'&&(VZ.on||GR.on||tocando))&&DB.cfg.som&&DB.cfg.musica&&!document.hidden;
 function musica(){if(!querM()){clearInterval(mT);mT=null;if(gM)gM.gain.setTargetAtTime(0,AC.currentTime,.08);return}if(!audio())return;if(!gM){gM=AC.createGain();gM.gain.value=0;gM.connect(AC.destination)}gM.gain.setTargetAtTime(document.body.dataset.tela=='sala'?.5:.8,AC.currentTime,.3);if(mT)return;mQ=AC.currentTime+.1;mT=setInterval(()=>{if(!querM())return musica();if(AC.state!='running')return;if(mQ<AC.currentTime)mQ=AC.currentTime+.05;while(mQ<AC.currentTime+.4){const t=mQ-AC.currentTime,i=mP%32,v=(mP/32|0)%4,hz=s=>98*2**(s/12);notaM(hz(BAIXO[i]),t,.24,'triangle',.13);if(i%2){chiadoM(t,.03,.035);if(i%4==3)chiadoM(t+.17,.03,.02)}if(v>0)for(const[p,n]of SOLO)if(p==i)notaM(hz(n+(v==3?12:12)),t+(i%2?.05:0),.2,'square',.018);if(v==2&&i%8==4)notaM(hz(24+BAIXO[i]),t,.35,'sine',.05);mQ+=60/116/1*1*(i%2?.92:1.08)*.5*1.0;mP++}},120)}
 function notaM(f,t,d,tp,v){try{const o=AC.createOscillator(),n=AC.createGain(),a=AC.currentTime+t;o.type=tp;o.frequency.value=f;n.gain.setValueAtTime(.0001,a);n.gain.exponentialRampToValueAtTime(v,a+.01);n.gain.exponentialRampToValueAtTime(.0004,a+d);o.connect(n).connect(gM);o.start(a);o.stop(a+d+.02)}catch(e){}}
 let bufM;function chiadoM(t,d,v){try{if(!bufM){bufM=AC.createBuffer(1,AC.sampleRate*.05,AC.sampleRate);const x=bufM.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*(1-i/x.length)}const s=AC.createBufferSource(),q=AC.createBiquadFilter(),g=AC.createGain();s.buffer=bufM;q.type='highpass';q.frequency.value=6000;g.gain.value=v;s.connect(q).connect(g).connect(gM);s.start(AC.currentTime+t)}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(solto){if(!document.hidden)AC?.resume?.();musica()}});
 const notaVoz=v=>(/pt[-_]BR/i.test(v.lang)?50:/^pt/i.test(v.lang)?20:-99)+(/natural|neural|premium|enhanced|aprimorad|online/i.test(v.name)?30:0)+(/google|luciana|francisca/i.test(v.name)?10:0)-(/eloquence|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i.test(v.name)?25:0);
 /* pessoas usam voz normal; o Detetive Pamonha fala mais grosso */
-function voz(t,pam,forca){if(!('speechSynthesis'in self)||!solto||(!forca&&!DB.cfg.voz)||document.hidden)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/k{4,}/gi,'ha ha ha')),v=speechSynthesis.getVoices().map(x=>[notaVoz(x),x]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0])[0]?.[1];u.lang='pt-BR';if(v)u.voice=v;u.pitch=pam?.75:1.1;u.rate=1.02;self.fala_=u;speechSynthesis.speak(u)}catch(e){}}
+function voz(t,pam,forca){if(!('speechSynthesis'in self)||!solto||GR.on||tocando||(!forca&&!DB.cfg.voz)||document.hidden)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/k{4,}/gi,'ha ha ha')),v=speechSynthesis.getVoices().map(x=>[notaVoz(x),x]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0])[0]?.[1];u.lang='pt-BR';if(v)u.voice=v;u.pitch=pam?.75:1.1;u.rate=1.02;self.fala_=u;speechSynthesis.speak(u)}catch(e){}}
 const cala=()=>{try{speechSynthesis.cancel()}catch(e){}};
 if('speechSynthesis'in self)speechSynthesis.getVoices();
 
