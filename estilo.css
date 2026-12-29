@@ -137,3 +137,6 @@ p.mico{font-weight:700}p.mico::first-letter{text-transform:uppercase}.micof{widt
 .baixe{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}.baixe h2{margin:0;line-height:1.1}.baixe .bt{min-height:50px}
 .caris{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.caris .ficha{display:grid;gap:6px;justify-items:center;align-content:start;text-align:center;min-width:0}.caris .cara{width:100%;max-width:130px}.caris b{overflow-wrap:anywhere;line-height:1.15}.caris .bt{width:100%;padding:6px;line-height:1.15;white-space:normal;font-size:15px}.tenho{font-weight:700;font-size:15px;line-height:1.2;min-height:44px;display:grid;place-items:center}
 .marca+.balao,.marca+*{margin-top:6px}
+
+/* ---------- versão 2.8: nomes compridos ---------- */
+.fr b.lg{font-size:10px;line-height:1.05}.fr b.xg{font-size:8.6px;line-height:1.06}.lado b,.jog b{overflow:hidden;text-overflow:ellipsis}.lado b{max-width:190px}.semsx{background:#ffe9a0;border:2px solid var(--k);border-radius:8px;padding:2px 5px;font-size:13px;line-height:1.15}

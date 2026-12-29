@@ -1,12 +1,13 @@
 /* Dados salvos, sons, voz, avisos e desenhos de apoio. Os dados ficam só neste aparelho. */
-const VERSAO='2.7.1',CHAVE='caradequem.dados',DADOS_V=1;
+const NMAX=40;/* tamanho máximo de um nome */
+const VERSAO='2.8',CHAVE='caradequem.dados',DADOS_V=1;
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sorteia=a=>a[Math.random()*a.length|0],novoId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7),espera=ms=>new Promise(r=>setTimeout(r,ms)),lim=(v,a,b)=>Math.max(a,Math.min(b,v));
 let DB={v:DADOS_V,perfis:[],ativo:null,salas:[],cfg:{som:true,voz:true,musica:true,fx:''}},guardaOk=true;
 /* versões futuras: acrescente um passo por versão e nunca apague campos antigos */
 function migra(d){if(!d||typeof d!='object')return null;d.perfis=Array.isArray(d.perfis)?d.perfis.filter(p=>p&&/^\w{4,20}$/.test(p.id)&&p.nome).map(completa):[];d.salas=Array.isArray(d.salas)?d.salas.filter(s=>s&&achaCod(s.cod)&&s.pid).map(s=>({nova:null,evs:[],marcas:{},...s})):[];d.cfg={som:true,voz:true,musica:true,fx:'',...d.cfg};if(!d.perfis.some(p=>p.id==d.ativo))d.ativo=d.perfis[0]?.id||null;d.v=Math.max(d.v||1,DADOS_V);return d}
-function completa(p){const o={nome:'',c:'',fam:[],part:0,vit:0,desc:0,micos:0,trof:[],criado:Date.now(),...p};o.nome=String(o.nome).slice(0,18);if(!Caras.leCod(o.c))o.c=Caras.sorteiaTurma('gente',1,Math.random)[0];o.fam=(Array.isArray(o.fam)?o.fam:[]).filter(f=>f&&Caras.leCod(f.c)&&f.n).slice(0,24);o.trof=Array.isArray(o.trof)?o.trof:[];return o}
+function completa(p){const o={nome:'',c:'',fam:[],part:0,vit:0,desc:0,micos:0,trof:[],criado:Date.now(),...p};o.nome=String(o.nome).slice(0,NMAX);if(!Caras.leCod(o.c))o.c=Caras.sorteiaTurma('gente',1,Math.random)[0];o.fam=(Array.isArray(o.fam)?o.fam:[]).filter(f=>f&&Caras.leCod(f.c)&&f.n).slice(0,24);o.trof=Array.isArray(o.trof)?o.trof:[];return o}
 function le(){try{const t=localStorage.getItem(CHAVE);if(t)DB=migra(JSON.parse(t))||DB}catch(e){guardaOk=false}}
 function salva(){try{localStorage.setItem(CHAVE,JSON.stringify(DB));guardaOk=true}catch(e){if(guardaOk){guardaOk=false;aviso('Este navegador não deixou salvar. O jogo funciona, mas esquece tudo ao fechar.')}}}
 const P=()=>DB.perfis.find(p=>p.id==DB.ativo);

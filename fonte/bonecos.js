@@ -151,5 +151,5 @@ function pamonha(){const H=new Bola(1,1.18,.9,2.4),B=new Boneco(H),P=B.c;P.add(H
  for(const k of[-1,1]){const b=new T.Group,p=new Peca().add(caps(1),'#4fa83a',{s:[.2,.42,.2],p:[0,-.4,0]}).add(esf(16),'#ffcf33',{s:.27,p:[0,-.95,0]});if(k>0){p.add(cil(),'#7a3f17',{s:[.09,.6,.09],p:[0,-1.3,.12]});p.add(toro(.14),'#25213d',{s:[.42,.42,.6],p:[0,-1.98,.14],b:1});p.add(cil(1,1,24),'#cfefff',{s:[.4,.04,.4],r:[PI/2,0,0],p:[0,-1.98,.14],v:1})}b.add(p.fim());b.position.set(k*.95,-1.4,.1);b.rotation.z=k*(k>0?2.5:.3);B.g.add(b);B.bracos.push(b)}return B.fim()}
 
 const TURMA={g:gente,b:bicho,m:monstro,a:anime,k:bloco};
-export function monta(cod){const v=cod=='pam'?0:C.leCod(cod)?.[1]||Array(14).fill(0);if(v)v.sx=C.sexo(cod);const B=cod=='pam'?pamonha():TURMA[C.leCod(cod)?.[0].l||'g'](v);B.cod=cod;return B}
+export function monta(cod){const v=cod=='pam'?0:C.leCod(cod)?.[1]||Array(14).fill(0);if(v)v.sx=C.soSimbolo(cod)?'':C.sexo(cod);const B=cod=='pam'?pamonha():TURMA[C.leCod(cod)?.[0].l||'g'](v);B.cod=cod;return B}
 export{T,V,Peca,Bola,esf,cil,cone,caixa,toro,caps,matF,matB,matV,PI,tom,claro};
