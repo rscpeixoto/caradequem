@@ -103,7 +103,7 @@ const PORL=Object.fromEntries(Object.values(TURMAS).filter(t=>t.c).map(t=>[t.l,t
 /* confere e lê um código vindo de fora: valores fora da faixa voltam para o começo */
 const leCod=c=>{const t=typeof c=='string'&&PORL[c[0]];return t&&/^[a-z][0-9a-z]+$/.test(c)?[t,t.c.map(([,,n],i)=>(parseInt(c[i+1]||'0',36)||0)%n)]:null};
 const codDe=(t,v)=>t.l+v.map(x=>x.toString(36)).join('');
-function desenho(cod,cls=''){const r=leCod(cod)||leCod('g00000000000000'),[t,v]=r;return`<svg class="cara ${cls}" viewBox="0 0 100 112" aria-hidden="true"><rect width="100" height="112" fill="${BG[v[v.length-1]]}"/><path d="M0 28h100M0 56h100M0 84h100" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>${t.f(v)}</svg>`}
+function desenho(cod,cls='',limpo){const r=leCod(cod)||leCod('g00000000000000'),[t,v]=r;return`<svg class="cara ${cls}" viewBox="0 0 100 112" aria-hidden="true">${limpo?'':`<rect width="100" height="112" fill="${BG[v[v.length-1]]}"/><path d="M0 28h100M0 56h100M0 84h100" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>`}${t.f(v)}</svg>`}
 /* sorteio com semente: a mesma semente dá o mesmo tabuleiro em todos os aparelhos */
 function sorte(s){let a=s>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const embar=(l,r)=>{const a=[...l];for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
