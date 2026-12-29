@@ -91,3 +91,4 @@ body{background:var(--am)}#fundo{position:fixed;inset:0;z-index:-1;overflow:hidd
 .rec{display:flex;justify-content:space-between;align-items:center;gap:10px}.rec .bt{font-family:Andika,sans-serif}@media(min-width:820px){.rec .bt{display:none}}
 /* aparelhos sem 3D: desenho em cima, nome embaixo */
 .sem3d .palco>canvas{display:none}.sem3d #lug{position:relative;padding:4px 0 0}.sem3d .corpo{max-width:104px;margin:0 auto}.sem3d .placa{background:#4a33b8;padding:5px 4px}.sem3d .testa{width:44px;height:auto;margin-left:-22px;top:-2px}.sem3d .testa>b{opacity:1;display:grid;place-items:center;height:50px;background:#fff;border:2px solid var(--k);border-radius:6px;color:var(--vm);font:30px/1 var(--tit)}.sem3d #plg .cara{max-width:104px;margin:0 auto}
+.jogo #acao .fer .bt.peq[aria-pressed=true],.bt.peq[aria-pressed=true]{background:var(--az);color:#fff;border-color:#fff}.tab.lente:not(.mira) .carta:not(.caida) .fr{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--az)}
