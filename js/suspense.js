@@ -1,7 +1,7 @@
 /* Músicas de suspense e sustos, compostas para o jogo e geradas na hora, sem arquivo.
    pensa: a resposta saiu e todo mundo está desconfiando · palpite: alguém vai arriscar um nome */
 let TEMA='alegre',gT=null;
-function temaAgora(){const L=SL,S=L?.S;if(!S)return'alegre';if(L.cenaP)return L.cenaP;if(L.vista!='jogo')return'alegre';if(S.fim||S.fase!='vez')return'alegre';if(S.asker==L.eu?(L.modo=='palpite'||L.modo=='lupa'&&L.antes=='palpite'):L.devs[S.asker]?.pa)return'palpite';return S.hist.some(h=>h.t=='perg')?'pensa':'alegre'}
+function temaAgora(){const L=SL,S=L?.S;if(!S)return'alegre';if(L.cenaP)return L.cenaP;if(L.vista!='jogo')return'alegre';if(S.fase=='baixa')return'pensa';if(S.fim||S.fase!='vez')return'alegre';if(S.asker==L.eu?(L.modo=='palpite'||L.modo=='lupa'&&L.antes=='palpite'):L.devs[S.asker]?.pa)return'palpite';return S.hist.some(h=>h.t=='perg')?'pensa':'alegre'}
 /* cada tema entra num canal próprio, para o anterior sumir de vez quando muda */
 function canalTema(){if(gT){const v=gT;v.gain.setTargetAtTime(0,AC.currentTime,.12);setTimeout(()=>v.disconnect(),3500)}gT=AC.createGain();gT.gain.value=1;gT.connect(gM)}
 /* nota com filtro e ataque: serve de corda, sopro, piano abafado e coração */
