@@ -4,6 +4,8 @@
    acontecimento: {l:ordem, d:jogador, g:partida, q:jogada, t:tipo, ...} */
 (function(G){
 const MODOS={duelo:['Duelo','Um contra um. Cada um esconde um personagem.',2,2],testa:['Na testa','Cada um tem uma carta colada na testa. Todos veem, menos você. Descubra quem você é!',2,10],um:['Todos contra um','Um esconde, a turma toda tenta descobrir.',3,12],times:['Equipes','Dois times, um personagem para cada time.',3,12],livre:['Cada um por si','Todos escondem. Quem for descoberto sai. O último que sobrar vence.',3,8],copa:['Campeonato','Duelos em mata-mata. Quem não está jogando vira plateia.',3,16]};
+/* pergunta gravada: o texto leva o número do áudio, para cada pergunta tocar o seu próprio som */
+const AUD='🎤 Pergunta em áudio',AUDRE=/^🎤 Pergunta em áudio #(\w{4,20})$/;
 const TIPOS=['seg','perg','resp','palp','pula','sai','sort'];
 const ordem=(a,b)=>a.l-b.l||(a.d<b.d?-1:a.d>b.d?1:0);
 const inteiro=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b;
@@ -31,8 +33,8 @@ function calcula(n,evs){const S={g:n.g,modo:n.modo,q:0,fase:'escolha',vez:-1,per
   if(e.t=='sai'){const j=e.j||e.d,i=donde(j);if(i<0)continue;const l=L[i],era=asker()==j;l.m=l.m.filter(x=>x!=j);S.saiu[j]=1;S.hist.push({t:'sai',j});if(!l.m.length&&vivo(l)){l.fora=2;if(confere())break;if(S.fase!='escolha'&&(S.vez==i||S.perg?.a==i)){passa()}else comeca()}else if(era&&S.fase!='escolha'){l.vm=0;if(S.perg){S.perg=null;S.fase='vez'}S.q++}continue}
   if(S.fase=='escolha'){if(e.t=='seg'&&me>=0&&L[me].tem&&L[me].seg<0&&inteiro(e.k,0,23)){const k=mostraK(e.k,e.d,n.g);if(k<n.q){L[me].seg=k;comeca()}}else if(e.t=='sort'){const r=G.Caras.sorte(n.sem+e.l);L.forEach(l=>{if(l.tem&&l.seg<0)l.seg=r()*n.q|0});comeca()}continue}
   if(e.q!=S.q)continue;
-  if(e.t=='perg'&&S.fase=='vez'&&asker()==e.d){const al=alvos(S.vez),a=al.length==1?al[0]:e.a;if(!al.includes(a))continue;S.perg={d:e.d,x:e.x||'',a:testa?-1:a};S.fase='resp';S.q++}
-  else if(e.t=='resp'&&S.fase=='resp'&&(testa?me>=0&&e.d!=S.perg.d:L[S.perg.a].m.includes(e.d))&&inteiro(e.r,0,2)){S.ult={t:'perg',d:S.perg.d,a:S.perg.a,x:S.perg.x,r:e.r,de:e.d};S.hist.push(S.ult);passa()}
+  if(e.t=='perg'&&S.fase=='vez'&&asker()==e.d){const al=alvos(S.vez),a=al.length==1?al[0]:e.a;if(!al.includes(a))continue;const au=AUDRE.exec(e.x||'');S.perg={d:e.d,x:au?AUD:e.x||'',au:au?.[1],a:testa?-1:a};S.fase='resp';S.q++}
+  else if(e.t=='resp'&&S.fase=='resp'&&(testa?me>=0&&e.d!=S.perg.d:L[S.perg.a].m.includes(e.d))&&inteiro(e.r,0,2)){S.ult={t:'perg',d:S.perg.d,a:S.perg.a,x:S.perg.x,au:S.perg.au,r:e.r,de:e.d};S.hist.push(S.ult);passa()}
   else if(e.t=='palp'&&S.fase=='vez'&&asker()==e.d&&inteiro(e.k,0,n.q-1)){const al=alvos(S.vez),a=al.length==1?al[0]:e.a;if(!al.includes(a))continue;const l=L[S.vez],ok=L[a].seg==e.k;S.ult={t:'palp',d:e.d,a,k:e.k,ok,mico:e.l};S.hist.push(S.ult);
    if(ok){l.desc++;L[a].fora=1;if(n.esc>=0){acaba(l.i);break}if(n.modo=='livre')ponto(l,1);if(testa){ponto(l,[3,2][S.desc.length]||1);S.desc.push(l.i)}if(confere())break}else{l.vidas--;if(l.vidas<=0){l.fora=3;if(confere())break}}passa()}
   else if(e.t=='pula'){S.hist.push({t:'pula',j:S.fase=='resp'?null:asker()});passa()}}
@@ -43,5 +45,5 @@ const FASE=q=>q==1?'Final':q==2?'Semifinal':q==4?'Quartas de final':'Oitavas de 
 function copa({parts,res}){let n=2;while(n<parts.length)n*=2;let pos=[0];while(pos.length<n){const m=pos.length*2;pos=pos.flatMap(x=>[x,m-1-x])}let l=pos.map(i=>parts[i]??null),r=0,prox=null;const fases=[];
  while(l.length>1){const f=[],s=[];for(let i=0;i<l.length;i+=2){const c={a:l[i],b:l[i+1],v:undefined};if(c.a===null||c.b===null){c.folga=true;c.v=c.a===null?c.b:c.a}else if(c.a!==undefined&&c.b!==undefined){if(r<res.length)c.v=[c.a,c.b].includes(res[r])?res[r]:c.a;else if(!prox)prox={...c,fase:FASE(l.length/2)};r++}f.push(c);s.push(c.v)}fases.push({n:FASE(f.length),c:f});l=s}
  return{fases,prox,camp:prox?null:l[0]??null}}
-G.Jogo={MODOS,ordem,valeEv,valeNova,calcula,copa,esconde,mostraK};
+G.AUD=AUD;G.Jogo={MODOS,ordem,valeEv,valeNova,calcula,copa,esconde,mostraK};
 })(typeof self!='undefined'?self:globalThis);
