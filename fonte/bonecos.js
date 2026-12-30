@@ -152,4 +152,4 @@ function pamonha(){const H=new Bola(1,1.18,.9,2.4),B=new Boneco(H),P=B.c;P.add(H
 
 const TURMA={g:gente,b:bicho,m:monstro,a:anime,k:bloco};
 export function monta(cod){const v=cod=='pam'?0:C.leCod(cod)?.[1]||Array(14).fill(0);if(v)v.sx=C.soSimbolo(cod)?'':C.sexo(cod);const B=cod=='pam'?pamonha():TURMA[C.leCod(cod)?.[0].l||'g'](v);B.cod=cod;return B}
-export{T,V,Peca,Bola,esf,cil,cone,caixa,toro,caps,matF,matB,matV,PI,tom,claro};
+export{T,V,Peca,Bola,esf,cil,cone,caixa,toro,caps,matF,matB,matV,PI,tom,claro,coracao};

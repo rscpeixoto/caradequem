@@ -86,7 +86,7 @@ function confete(){const v=$('#voo'),cs=['#ff4f5e','#2b59ff','#17a86b','#fff','#
 /* reações voando pela tela de todo mundo */
 const REAGE={0:'ri',1:'nao',2:'sim',3:'susto',4:'nao',7:'pulo',8:'pulo',9:'beijo',10:'tchau',11:'lingua',12:'vesgo',13:'bravo',14:'orelha'};
 /* o boneco de quem mandou a reação faz a graça na mesa ou na sala */
-function bonecoReage(k,id){const L=SL,g=L?.gr;if(!g)return false;const S=L.S,mesa=L.vista=='jogo',at=mesa?'l'+S.lado(id):id;const arm=ARMA[k];if(!g.ator(at)&&!arm)return false;if(arm){const l=mesa?S.lados.map(x=>'l'+x.i):presentes(),alvo=mesa&&S.vez>=0&&'l'+S.vez!=at?'l'+S.vez:sorteia(l.filter(x=>x!=at));if(!alvo||!g.ator(alvo))return false;g.joga(at,alvo,arm);if(arm=='galinha')som('galinha',g.ator(at)?.26:0);else setTimeout(()=>som(REACOES[k][2]),780);return true}if(k==6)g.pum(at);else g.faz(at,REAGE[k]);return true}
+function bonecoReage(k,id){const L=SL,g=L?.gr;if(!g)return false;const S=L.S,mesa=L.vista=='jogo',at=mesa?'l'+S.lado(id):id;const arm=ARMA[k];if(!g.ator(at)&&!arm)return false;if(arm){const l=mesa?S.lados.map(x=>'l'+x.i):presentes(),alvo=mesa&&S.vez>=0&&'l'+S.vez!=at?'l'+S.vez:sorteia(l.filter(x=>x!=at));if(!alvo||!g.ator(alvo))return false;g.joga(at,alvo,arm);som('cena',arm,g.ator(at)?.26:0);return true}if(k==6)g.pum(at);else g.faz(at,REAGE[k]);return true}
 /* coisas de arremessar */
 const ARMA={5:'tomate',15:'ovo',16:'galinha',17:'melancia',18:'coco'};
 const botReac=fim=>(fim?'':botFoto())+[5,15,16,17,18,0,11,12,14,13,10,1,2,3,9,8,6,4,7].map(i=>`<button data-a="reac" data-x="${i}">${REACOES[i][1]} ${REACOES[i][0]}</button>`).join('')+(fim?botFoto():'');

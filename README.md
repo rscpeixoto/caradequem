@@ -13,3 +13,6 @@ Desenhos, nomes e textos próprios. Fontes Andika e Lilita One (SIL OFL).
 
 ## Som da galinha
 `sons/galinha.mp3` foi montado a partir de “Chickens in the hen house, in a farm in the south of Patagonia”, de felix.blume (freesound.org/people/felix.blume/sounds/187549), em domínio público (CC0), obtido no conjunto ESC-50.
+
+## Sons dos arremessos
+`sons/arremessos.mp3` foi feito por síntese, menos a mosca: “Foley Small Fly”, de jamesrodavidson (freesound.org/people/jamesrodavidson/sounds/195517), em domínio público (CC0), obtida no conjunto ESC-50.
