@@ -86,12 +86,14 @@ function confete(){const v=$('#voo'),cs=['#ff4f5e','#2b59ff','#17a86b','#fff','#
 /* reações voando pela tela de todo mundo */
 const REAGE={0:'ri',1:'nao',2:'sim',3:'susto',4:'nao',7:'pulo',8:'pulo',9:'beijo',10:'tchau',11:'lingua',12:'vesgo',13:'bravo',14:'orelha'};
 /* o boneco de quem mandou a reação faz a graça na mesa ou na sala */
-function bonecoReage(k,id){const L=SL,g=L?.gr;if(!g)return false;const S=L.S,mesa=L.vista=='jogo',at=mesa?'l'+S.lado(id):id;const arm=ARMA[k];if(!g.ator(at)&&!arm)return false;if(arm){const l=mesa?S.lados.map(x=>'l'+x.i):presentes(),alvo=mesa&&S.vez>=0&&'l'+S.vez!=at?'l'+S.vez:sorteia(l.filter(x=>x!=at));if(!alvo||!g.ator(alvo))return false;g.joga(at,alvo,arm);som('cena',arm,g.ator(at)?.26:0);return true}if(k==6)g.pum(at);else g.faz(at,REAGE[k]);return true}
+function bonecoReage(k,id){const L=SL,g=L?.gr;if(!g)return false;const S=L.S,mesa=L.vista=='jogo',at=mesa?'l'+S.lado(id):id;const arm=ARMA[k];if(!g.ator(at)&&!arm)return false;if(arm){const l=mesa?S.lados.map(x=>'l'+x.i):presentes(),alvo=mesa&&S.vez>=0&&'l'+S.vez!=at?'l'+S.vez:sorteia(l.filter(x=>x!=at));if(!alvo||!g.ator(alvo))return false;g.joga(at,alvo,arm);som('cena',arm,g.ator(at)?.26:0,alvo);return true}if(k==6)g.pum(at);else g.faz(at,REAGE[k]);return true}
 /* coisas de arremessar */
 const ARMA={5:'tomate',15:'ovo',16:'galinha',17:'melancia',18:'coco'};
 const botReac=fim=>(fim?'':botFoto())+[5,15,16,17,18,0,11,12,14,13,10,1,2,3,9,8,6,4,7].map(i=>`<button data-a="reac" data-x="${i}">${REACOES[i][1]} ${REACOES[i][0]}</button>`).join('')+(fim?botFoto():'');
-let reT=0;function reage(k,quem,id){if(Date.now()-reT<250)return;reT=Date.now();const[t,f,z]=REACOES[k],v=$('#voo'),fez=bonecoReage(k,id);const arm=ARMA[k];if(!arm)som(z);else if(!fez)arremessa(arm,z);
- const d=document.createElement('div');d.className='reac';d.style.left=8+Math.random()*50+'%';d.innerHTML=`<span>${f}</span><b>${esc(quem)}: ${t}</b>`;v.append(d);setTimeout(()=>d.remove(),2800)}
+let reT=0,cenaAteQ=0;function reage(k,quem,id){if(Date.now()-reT<250)return;reT=Date.now();const[t,f,z]=REACOES[k],v=$('#voo'),fez=bonecoReage(k,id);const arm=ARMA[k];if(!arm)som(z);else if(!fez)arremessa(arm,z);
+ /* quem jogou aparece em uma plaquinha no alto, para o palco ficar só com o arremesso */
+ if(arm){cenaAteQ=Date.now()+7000;$('.quemj')?.remove();const e=document.createElement('div');e.className='quemj';e.innerHTML=`<span>${f}</span><b>${esc(quem)}</b>`;e.setAttribute('aria-hidden','true');$('#avisos').prepend(e);setTimeout(()=>e.remove(),2400);return}
+ const d=document.createElement('div');d.className='reac'+(Date.now()<cenaAteQ?' canto':'');if(!d.classList.contains('canto'))d.style.left=8+Math.random()*50+'%';d.innerHTML=`<span>${f}</span><b>${esc(quem)}: ${t}</b>`;v.append(d);setTimeout(()=>d.remove(),2800)}
 
 /* ---------- a tela ---------- */
 /* ao voltar para a tela, o relógio recomeça da jogada atual */
