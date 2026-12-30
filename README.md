@@ -10,3 +10,6 @@ Desenhos, nomes e textos próprios. Fontes Andika e Lilita One (SIL OFL).
 
 ## Bonecos em 3D
 `js/b3.js` é gerado a partir de `fonte/b3.js` e `fonte/bonecos.js` (biblioteca three.js, licença MIT): `npx esbuild b3.js --bundle --minify --outfile=../js/b3.js`. Sem WebGL, o jogo usa os desenhos de `js/caras.js`.
+
+## Som da galinha
+`sons/galinha.mp3` foi montado a partir de “Chickens in the hen house, in a farm in the south of Patagonia”, de felix.blume (freesound.org/people/felix.blume/sounds/187549), em domínio público (CC0), obtido no conjunto ESC-50.
